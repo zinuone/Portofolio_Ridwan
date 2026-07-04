@@ -1,0 +1,927 @@
+/* =========================================
+   1. CSS VARIABLES (Design Tokens)
+========================================= */
+:root {
+  --ink: #111827; /* Warna judul */
+  --body-text: #475569; /* Warna paragraf */
+  --canvas: #fafaf8; /* Latar utama, putih hangat */
+  --panel: #eceff3; /* Latar section alternatif, kontras lebih jelas dari canvas */
+  --border: #e2e8f0;
+
+  --primary: #2952cc; /* Biru dalam, aksen utama */
+  --primary-hover: #1f3fa6;
+  --signal: #10b77f; /* Hijau "status aktif", aksen sekunder */
+
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --transition: all 0.3s ease;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--body-text);
+  background-color: var(--canvas);
+  line-height: 1.6;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =========================================
+   3. LAYOUT UTILITIES
+========================================= */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+section {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+section > h2 {
+  margin-bottom: 0.75rem;
+}
+
+section > p {
+  max-width: 640px;
+  margin-bottom: 1rem;
+}
+
+/* Paragraf bio "Tentang Saya" sengaja dikecualikan dari max-width 640px
+   di atas — melebar penuh selebar container (menyamai skills-grid di
+   bawahnya) dan rata kiri-kanan, supaya tidak ada spasi kosong ganjil
+   di salah satu sisi seperti paragraf pendek lainnya. */
+.bio-text {
+  max-width: none;
+  text-align: justify;
+  text-align-last: left;
+}
+
+.bg-light {
+  background-color: var(--panel);
+}
+
+/* Garis tipis di batas atas tiap section (kecuali hero) supaya tiap blok
+   konten terlihat jelas terpisah, bukan cuma mengandalkan beda warna latar */
+main > section:not(:first-child) {
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   4. HEADER & NAVIGATION
+========================================= */
+header {
+  background-color: rgba(250, 250, 248, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--body-text);
+  transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active-link {
+  color: var(--primary);
+}
+
+/* Tombol hamburger — hanya tampil di mobile */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--ink);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+#hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding-top: 70px;
+  gap: 2rem;
+}
+
+.hero-content {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.greeting {
+  font-weight: 600;
+  color: var(--body-text);
+  margin-bottom: 0.5rem;
+}
+
+.name {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.summary {
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.hero-image {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 340px;
+  height: 340px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -12px rgba(17, 24, 39, 0.18);
+  position: relative;
+  z-index: 1;
+}
+
+/* Motif garis node — merepresentasikan topologi jaringan, elemen signature halaman */
+.network-motif {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 0;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  opacity: 0.18;
+}
+
+.network-motif circle {
+  fill: var(--primary);
+}
+
+/* =========================================
+   6. BUTTON COMPONENT
+========================================= */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  border: 2px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   7. SKILLS SECTION
+========================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  position: relative;
+  background-color: var(--canvas);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px -8px rgba(17, 24, 39, 0.12);
+}
+
+.status-dot {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--signal);
+  box-shadow: 0 0 0 4px rgba(16, 183, 127, 0.15);
+}
+
+.skill-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  padding-right: 1.25rem;
+}
+
+.skill-card p {
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   8. PROJECT SHOWCASE (Carousel)
+========================================= */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.project-carousel {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  /* Sembunyikan scrollbar bawaan browser, biar navigasi lewat tombol/swipe */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.project-card {
+  background-color: var(--canvas);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px -10px rgba(17, 24, 39, 0.14);
+}
+
+.project-image {
+  height: 200px;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--panel);
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.08);
+}
+
+.project-info {
+  padding: 1.5rem;
+}
+
+.project-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-info p {
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tags span {
+  font-family: var(--font-mono);
+  background-color: var(--panel);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+}
+
+/* =========================================
+   8b. TOOLS & TEKNOLOGI (chip list)
+========================================= */
+.tool-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tool-group-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--body-text);
+  margin-bottom: 0.6rem;
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tool-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  background-color: var(--canvas);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+/* =========================================
+   8c. TIMELINE (Pengalaman & Organisasi)
+========================================= */
+.timeline {
+  margin-top: 2.5rem;
+  border-left: 2px solid var(--border);
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.44rem;
+  top: 0.3rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--canvas);
+}
+
+.timeline-date {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item p {
+  font-size: 0.95rem;
+  max-width: 560px;
+}
+
+/* Item pengalaman tambahan — disembunyikan sampai tombol "Lihat Semua" diklik */
+.timeline-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  /* Kotak clip digeser & diperlebar ke kiri sejauh posisi titik (-2.44rem),
+     supaya titik ::before pada .timeline-item ikut masuk area yang tidak
+     terpotong. Kalau cuma overflow-x:visible, browser otomatis memaksanya
+     jadi auto (tetap ke-clip) begitu overflow-y bukan visible. */
+  margin-left: -3rem;
+  padding-left: 3rem;
+  transition:
+    max-height 0.6s ease,
+    opacity 0.4s ease;
+}
+
+.timeline-extra .timeline-item {
+  padding-top: 2.5rem;
+}
+
+.timeline-extra.open {
+  max-height: 1200px;
+  opacity: 1;
+}
+
+.timeline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.6rem 1.2rem;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.timeline-toggle:hover {
+  border-color: var(--primary);
+  background-color: var(--panel);
+}
+
+.timeline-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.timeline-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   9. CONTACT SECTION
+========================================= */
+.contact-content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-content p {
+  margin: 1rem 0 2rem;
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* =========================================
+   10. FOOTER
+========================================= */
+footer {
+  text-align: center;
+  padding: 3rem 0;
+  background-color: var(--ink);
+  border-top: 1px solid #1e293b;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.social-links a {
+  color: #94a3b8;
+  display: flex;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   11. REVEAL ON SCROLL ANIMATION
+========================================= */
+.reveal {
+  position: relative;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .cursor {
+    animation: none;
+  }
+  .nav-links,
+  .timeline-extra {
+    transition: none;
+  }
+}
+
+/* =========================================
+   12. FLOATING MUSIC PLAYER
+========================================= */
+.music-player {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+}
+
+.music-btn {
+  background-color: var(--ink);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.music-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background-color: var(--primary);
+}
+
+.music-btn.playing {
+  background-color: var(--primary);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(41, 82, 204, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(41, 82, 204, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(41, 82, 204, 0);
+  }
+}
+
+/* =========================================
+   13. DARK MODE THEME
+========================================= */
+body.dark-theme {
+  --ink: #f8fafc;
+  --body-text: #cbd5e1;
+  --canvas: #0f172a;
+  --panel: #1e293b;
+  --border: #334155;
+  --primary: #6e8fff;
+  --primary-hover: #8fa6ff;
+  --signal: #34d399;
+}
+
+body.dark-theme header {
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+body.dark-theme .btn-primary {
+  color: #0f172a;
+}
+
+body.dark-theme .btn-outline:hover {
+  color: #0f172a;
+}
+
+body.dark-theme footer {
+  background-color: #060b16;
+}
+
+/* Styling untuk tombol toggle */
+.theme-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.theme-btn:hover {
+  background-color: var(--panel);
+  transform: scale(1.1);
+}
+
+/* =========================================
+   14. RESPONSIVE (TABLET & MOBILE)
+========================================= */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .name {
+    font-size: 2.8rem;
+  }
+
+  .hero-image img {
+    width: 280px;
+    height: 280px;
+  }
+
+  .network-motif {
+    width: 340px;
+    height: 340px;
+  }
+
+  .nav-links {
+    gap: 1.25rem;
+  }
+
+  .project-card {
+    flex-basis: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel-btn {
+    display: none;
+  }
+
+  .project-card {
+    flex-basis: 82%;
+  }
+}
+
+@media (max-width: 768px) {
+  .bio-text {
+    text-align: left;
+  }
+
+  .nav-wrapper {
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    background-color: var(--canvas);
+    border-bottom: 1px solid var(--border);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease;
+  }
+
+  .nav-links.open {
+    max-height: 400px;
+    opacity: 1;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.75rem 0;
+  }
+
+  #hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 100px;
+    gap: 3rem;
+  }
+
+  .hero-content {
+    padding-right: 0;
+  }
+
+  .summary {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .name {
+    font-size: 2.4rem;
+  }
+
+  .hero-image img {
+    width: 240px;
+    height: 240px;
+  }
+
+  .network-motif {
+    width: 300px;
+    height: 300px;
+    right: -20px;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+  }
+}

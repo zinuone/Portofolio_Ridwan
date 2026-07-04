@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Portofolio Muhammad Ridwan — mahasiswa Teknik Informatika Universitas Halu Oleo, fokus pada jaringan komputer, keamanan siber, dan pengembangan web." />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232952CC'/><text x='50' y='70' font-size='58' font-family='Arial, sans-serif' font-weight='800' fill='white' text-anchor='middle'>W</text></svg>" />
+    <title>Portofolio | Muhammad Ridwan</title>
+
+    <!-- Memanggil Google Fonts: Sora (display), Inter (body), JetBrains Mono (label/tag) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Link ke file CSS murni kita -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- BAGIAN HEADER & NAVIGASI -->
+    <header>
+        <div class="container nav-wrapper">
+            <h1 class="logo">Wann.</h1>
+            <nav style="display: flex; align-items: center; gap: 2rem;">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#education">Pendidikan</a></li> <!-- Tambahan Baru -->
+                    <li><a href="#experience">Pengalaman</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <!-- Tombol Dark Mode -->
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                    🌙
+                </button>
+                <!-- Tombol Hamburger (khusus mobile) -->
+                <button id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false"
+                    aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BAGIAN KONTEN UTAMA -->
+    <main>
+        <!-- Section 1: Hero (Halaman Depan) -->
+        <section id="hero" class="container">
+            <div class="hero-content">
+                <!-- perkenalkan-diri -->
+                <p class="greeting">Halo, saya</p>
+                <h2 class="name">Muhammad Ridwan</h2>
+                <h3 class="role">Mahasiswa Teknik Informatika<span class="cursor" aria-hidden="true">▌</span></h3>
+                <p class="summary">
+                    Proaktif, adaptif, dan terbiasa bekerja dalam tim maupun mandiri — dengan
+                    minat mendalam pada jaringan komputer, keamanan siber, dan pengembangan
+                    web fundamental.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+                    <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <svg class="network-motif" viewBox="0 0 400 400" aria-hidden="true">
+                    <line x1="40" y1="60" x2="150" y2="140" />
+                    <line x1="150" y1="140" x2="340" y2="80" />
+                    <line x1="150" y1="140" x2="90" y2="300" />
+                    <line x1="150" y1="140" x2="320" y2="320" />
+                    <line x1="320" y1="320" x2="90" y2="300" />
+                    <circle cx="40" cy="60" r="5" />
+                    <circle cx="150" cy="140" r="6" />
+                    <circle cx="340" cy="80" r="5" />
+                    <circle cx="90" cy="300" r="5" />
+                    <circle cx="320" cy="320" r="5" />
+                </svg>
+                <img src="assets/fotoku.JPG" alt="Foto Profil">
+            </div>
+        </section>
+
+        <!-- Section 2: Tentang & Keahlian -->
+        <section id="about" class="container bg-light reveal">
+            <!-- tentang-saya -->
+            <h2>Tentang Saya</h2>
+            <p class="bio-text">
+                Mahasiswa Teknik Informatika di Universitas Halu Oleo yang antusias mendalami fundamental jaringan komputer, keamanan siber, dan pengembangan web. Saat ini tercatat sebagai penerima beasiswa Generasi Baru Indonesia (GenBI) UHO, serta dipercaya menjadi bagian dari tim yang lolos pendanaan Program Kreativitas Mahasiswa Karya Inovatif (PKM-KI) 2026. Terbiasa bekerja dalam tim maupun mandiri, dengan pengalaman memimpin program kerja di beberapa organisasi kampus dan komunitas. Portofolio ini sendiri dibangun murni dengan HTML, CSS, dan JavaScript tanpa framework, sebagai bentuk latihan langsung terhadap logika dan struktur dasar web dari nol.
+            </p>
+
+            <h3 style="margin-top: 2.5rem; margin-bottom: 1rem;">Keahlian Inti</h3>
+            <div class="skills-grid">
+                <!-- Kartu Keahlian 1 -->
+                <div class="skill-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <h4>Computer Networking</h4>
+                    <p>Routing protokol (OSPF), konfigurasi VLAN, desain topologi, dan implementasi jaringan nirkabel.
+                    </p>
+                </div>
+                <!-- Kartu Keahlian 2 -->
+                <div class="skill-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <h4>Cybersecurity</h4>
+                    <p>Pemahaman konsep keamanan jaringan, kerangka kerja Cyber Kill Chain, dan analisis fundamental.
+                    </p>
+                </div>
+                <!-- Kartu Keahlian 3 -->
+                <div class="skill-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <h4>Web Development</h4>
+                    <p>Pembuatan antarmuka web responsif menggunakan Semantic HTML, CSS3 murni, dan Vanilla JavaScript.
+                    </p>
+                </div>
+                <!-- Kartu Keahlian 4 -->
+                <div class="skill-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <h4>Organisasi & Leadership</h4>
+                    <p>Manajemen program kerja, kolaborasi tim, dan perencanaan pengabdian masyarakat.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Tools & Teknologi</h3>
+            <div class="tool-groups">
+                <div class="tool-group">
+                    <span class="tool-group-label">Dev & Web</span>
+                    <div class="tool-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Git & GitHub</span>
+                        <span>VS Code</span>
+                    </div>
+                </div>
+                <div class="tool-group">
+                    <span class="tool-group-label">Jaringan & Sistem</span>
+                    <div class="tool-tags">
+                        <span>Cisco Packet Tracer</span>
+                        <span>Wireshark</span>
+                        <span>Linux & WSL</span>
+                    </div>
+                </div>
+                <div class="tool-group">
+                    <span class="tool-group-label">Produktivitas & Desain</span>
+                    <div class="tool-tags">
+                        <span>Microsoft Office</span>
+                        <span>Figma</span>
+                        <span>Canva</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Pendidikan -->
+        <section id="education" class="container reveal">
+            <h2>Pendidikan</h2>
+            <p>Latar belakang akademis yang menjadi landasan dasar pengembangan kompetensi saya.</p>
+
+            <div class="timeline">
+                <!-- 1. Universitas Halu Oleo -->
+                <div class="timeline-item">
+                    <span class="timeline-date">2023 — Sekarang</span>
+                    <h3>Jurusan Teknik Informatika</h3>
+                    <p>Universitas Halu Oleo, Kendari</p>
+                </div>
+
+                <!-- 2. SMA Negeri 2 Kendari -->
+                <div class="timeline-item">
+                    <span class="timeline-date">2020 — 2023</span>
+                    <h3>Jurusan IPA Olimpiade</h3>
+                    <p>SMA Negeri 2 Kendari</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Pengalaman & Organisasi -->
+        <section id="experience" class="container reveal">
+            <h2>Pengalaman & Organisasi</h2>
+            <p>Jejak rekam profesional dan aktivitas organisasi yang membentuk cara saya bekerja dalam tim.</p>
+
+            <div class="timeline">
+                <!-- 1. Ketua Departemen Pengmas GenBI UHO -->
+                <div class="timeline-item">
+                    <span class="timeline-date">Sep 2025 — Sekarang</span>
+                    <h3>Kepala Departemen Pengabdian Masyarakat</h3>
+                    <p>Generasi Baru Indonesia (GenBI) UHO — Memimpin perencanaan, manajemen proyek, dan eksekusi
+                        program-program sosial kemasyarakatan.</p>
+                </div>
+
+                <!-- 2. Kawan Inspirasi Kendari -->
+                <div class="timeline-item">
+                    <span class="timeline-date">Mar 2025 — Sekarang</span>
+                    <h3>Divisi Partnership dan Kolaborasi</h3>
+                    <p>Kawan Inspirasi Kendari — Menjalin kerja sama dengan mitra eksternal untuk mendukung
+                        program-program komunitas.</p>
+                </div>
+
+                <!-- 3. Barista -->
+                <div class="timeline-item">
+                    <span class="timeline-date">2026 — Sekarang</span>
+                    <h3>Barista & FnB Crew</h3>
+                    <p>One Line Coffee — Mengasah kemampuan komunikasi asertif, pelayanan pelanggan, dan manajemen waktu
+                        di lingkungan kerja yang dinamis dan serba cepat.</p>
+                </div>
+
+                <div class="timeline-extra" id="timeline-extra">
+                    <!-- 4. Freelance Web Developer -->
+                    <div class="timeline-item">
+                        <span class="timeline-date">2024 — Sekarang</span>
+                        <h3>Freelance Web Developer</h3>
+                        <p>Jasa Pembuatan Website — Merancang dan membangun antarmuka web yang responsif serta
+                            fungsional
+                            sesuai kebutuhan klien.</p>
+                    </div>
+
+                    <!-- 5. Intern / Magang -->
+                    <div class="timeline-item">
+                        <span class="timeline-date">2026</span>
+                        <h3>Intern / Magang</h3>
+                        <p>KPKNL Kendari — Mendapatkan pengalaman kerja profesional dan pemahaman alur kerja birokrasi
+                            di
+                            instansi pemerintah.</p>
+                    </div>
+
+                    <!-- 6. Anggota Kementerian HIMATIF -->
+                    <div class="timeline-item">
+                        <span class="timeline-date">Apr 2025</span>
+                        <h3>Anggota Kementerian Medkominfo</h3>
+                        <p>HMTI UHO — Mengelola alur informasi, desain publikasi grafis (Figma/Canva), dan komunikasi
+                            digital himpunan.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="timeline-toggle" id="timeline-toggle" aria-expanded="false" aria-controls="timeline-extra">
+                <span>Lihat Semua Pengalaman</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- Section 4: Proyek -->
+        <section id="projects" class="container bg-light reveal">
+            <!-- etalase-proyek -->
+            <h2>Etalase Proyek</h2>
+            <p>Beberapa pekerjaan dan rancangan sistem yang telah saya selesaikan.</p>
+
+            <div class="carousel-wrapper">
+                <button class="carousel-btn carousel-prev" aria-label="Proyek sebelumnya">&#8592;</button>
+
+                <div class="project-carousel" id="project-carousel">
+                    <!-- Proyek 1 -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/fkip.png" alt="Desain Jaringan FKIP">
+                        </div>
+                        <div class="project-info">
+                            <h3>Desain Jaringan Kampus FKIP</h3>
+                            <p>Merancang topologi dan infrastruktur jaringan komprehensif menggunakan VLAN untuk
+                                efisiensi manajemen data di area fakultas.</p>
+                            <div class="project-tags">
+                                <span>Networking</span>
+                                <span>Topologi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 2 -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/knowledgebase.png" alt="Knowledge Base Web App">
+                        </div>
+                        <div class="project-info">
+                            <h3>Knowledge Base Web App</h3>
+                            <p>Aplikasi berbasis web untuk manajemen pengetahuan dan basis data informasi, dirancang
+                                dengan antarmuka yang bersih dan interaktif.</p>
+                            <div class="project-tags">
+                                <span>Web Dev</span>
+                                <span>UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 3 -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/oashop2.png" alt="OaShop - Platform UMKM">
+                        </div>
+                        <div class="project-info">
+                            <h3>OaShop - Platform UMKM</h3>
+                            <p>Perancangan konsep startup dan model bisnis digital multi-vendor yang bertujuan untuk
+                                menyatukan produk-produk UMKM lokal.</p>
+                            <div class="project-tags">
+                                <span>System Analysis</span>
+                                <span>Startup</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 4 -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/cataros.png" alt="Cataros - Platform Cinta Lingkungan Berbasis Game Interaktif">
+                        </div>
+                        <div class="project-info">
+                            <h3>Cataros - Platform Cinta Lingkungan Berbasis Game Interaktif</h3>
+                            <p>Rancangan platform edukasi lingkungan yang mengemas materi kepedulian ekologi dalam
+                                bentuk game interaktif, dirancang agar pesan pelestarian lingkungan lebih mudah
+                                diterima oleh pengguna muda.</p>
+                            <div class="project-tags">
+                                <span>Game Edukasi</span>
+                                <span>UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Proyek 5 -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/logoCantikaCopy.png" alt="Cantika - Sistem Pemesanan Tiket Kapal">
+                        </div>
+                        <div class="project-info">
+                            <h3>Cantika - Sistem Pemesanan Tiket Kapal</h3>
+                            <p>Aplikasi web pemesanan tiket kapal dengan tiga peran pengguna (Admin, Petugas, dan
+                                User), mencakup alur pemesanan, verifikasi tiket, dan manajemen jadwal keberangkatan —
+                                dikembangkan untuk mata kuliah Rekayasa Perangkat Lunak (RPL).</p>
+                            <div class="project-tags">
+                                <span>RPL</span>
+                                <span>Sistem Informasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn carousel-next" aria-label="Proyek berikutnya">&#8594;</button>
+            </div>
+        </section>
+
+        <!-- Section 5: Pencapaian -->
+        <section id="achievements" class="container reveal">
+            <!-- pencapaian -->
+            <h2>Pencapaian</h2>
+            <p>Beberapa capaian yang sedang saya jalani di luar bangku perkuliahan.</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <h4>Penerima Beasiswa GenBI UHO</h4>
+                    <p>Terpilih sebagai penerima beasiswa Generasi Baru Indonesia (GenBI) Universitas Halu Oleo.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <h4>Pendanaan PKM-KI 2026</h4>
+                    <p>Bagian dari tim yang lolos pendanaan Program Kreativitas Mahasiswa Karya Inovatif (PKM-KI)
+                        2026.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Kontak -->
+        <section id="contact" class="container bg-light reveal">
+            <div class="contact-content">
+                <!-- mari-terhubung -->
+                <h2>Mari Berdiskusi</h2>
+                <p>
+                    Tertarik untuk membahas kolaborasi, proyek pengembangan web, atau sekadar diskusi seputar teknologi
+                    jaringan? Jangan ragu untuk menghubungi saya.
+                </p>
+                <div class="contact-buttons">
+                    <a href="mailto:ridwanengineering19@gmail.com" class="btn btn-primary">Kirim Email</a>
+                    <a href="https://wa.me/6282333396010" target="_blank" class="btn btn-outline">WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BAGIAN FOOTER -->
+    <footer>
+        <div class="container">
+            <h3 class="logo" style="color: #f8fafc; margin-bottom: 0.5rem;">Wann.</h3>
+            <div class="social-links">
+                <a href="https://github.com/zinuone" target="_blank" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.2.66.79.55A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z" />
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/ridwan-muhammad-b9b52436b/" target="_blank" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z" />
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/_ridwanth/" target="_blank" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.8.31-1.48.72-2.15 1.4-.68.67-1.09 1.36-1.4 2.15-.3.76-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.72 1.48 1.4 2.15.67.68 1.36 1.09 2.15 1.4.76.3 1.64.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.8-.31 1.48-.72 2.15-1.4.68-.67 1.09-1.36 1.4-2.15.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.4-2.15A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z" />
+                    </svg>
+                </a>
+            </div>
+            <p style="color: #94a3b8;">&copy; 2026 Muhammad Ridwan. Dibangun dengan HTML, CSS & JS Murni.</p>
+        </div>
+    </footer>
+
+    <!-- VIBE CODER MUSIC PLAYER (Floating) -->
+    <div class="music-player">
+        <button id="play-btn" class="music-btn">
+            ▶️ Lofi Vibe
+        </button>
+        <!-- Pastikan kamu punya file mp3 (misal: lofi.mp3) di folder proyek -->
+        <audio id="bg-music" loop>
+            <source src="lofi.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Memanggil file JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
